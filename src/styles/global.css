@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f5efe3;
+  --color-paper: #fbf8f1;
+  --color-ink: #2a2318;
+  --color-bark: #4a3a28;
+  --color-olive: #59622f;
+  --color-olive-deep: #343a1b;
+  --color-heart: #9a5a2a;
+  --color-sap: #d9c7a1;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-worksans), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: light;
+  }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display text-balance;
+    font-optical-sizing: auto;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid var(--color-heart);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-medium transition-colors;
+  }
+  .btn-primary {
+    @apply bg-olive-deep text-paper hover:bg-olive;
+  }
+  .btn-ghost {
+    @apply border border-bark/30 text-bark hover:border-bark hover:bg-paper;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

@@ -1,0 +1,228 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Base from '../layouts/Base.astro';
+import { ui, languages, woodThickness, type Lang, type WoodKey, type WorkKey } from '../i18n/ui';
+import { business, primaryContact, whatsappLink } from '../config';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const contactHref = primaryContact(t.whatsappMessage);
+const ext = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
+
+// Photos picked from the Facebook posts (see fbcontent/), stored in src/assets/fb/<key>.jpg
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/fb/*.jpg', { eager: true });
+const img = (key: string) => {
+  const f = files[`/src/assets/fb/${key}.jpg`];
+  if (!f) throw new Error(`Missing image src/assets/fb/${key}.jpg`);
+  return f.default;
+};
+
+const woodKeys = Object.keys(t.woods.items) as WoodKey[];
+const workKeys = Object.keys(t.work.items) as WorkKey[];
+
+const nav = [
+  ['woods', t.nav.woods],
+  ['story', t.nav.story],
+  ['work', t.nav.work],
+  ['contact', t.nav.contact],
+] as const;
+const year = new Date().getFullYear();
+
+const WaIcon = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>';
+---
+
+<Base lang={lang} title={t.meta.title} description={t.meta.description}>
+  <header class="sticky top-0 z-20 border-b border-bark/10 bg-cream/90 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+      <a href={getRelativeLocaleUrl(lang, '')} class="flex items-center gap-2.5">
+        <img src="/favicon.svg" alt="" width="32" height="32" />
+        <span class="leading-tight">
+          <span class="block font-display text-lg font-semibold">{business.name}</span>
+          <span class="hidden text-xs tracking-wide text-bark/70 sm:block">{business.tagline}</span>
+        </span>
+      </a>
+      <nav aria-label="Main" class="hidden gap-6 text-sm font-medium lg:flex">
+        {nav.map(([id, label]) => <a href={`#${id}`} class="text-bark hover:text-heart">{label}</a>)}
+      </nav>
+      <nav aria-label={t.langLabel} class="flex gap-1 text-xs font-semibold uppercase">
+        {(Object.keys(languages) as Lang[]).map((l) => (
+          <a
+            href={getRelativeLocaleUrl(l, '')}
+            hreflang={l}
+            lang={l}
+            title={languages[l]}
+            aria-current={l === lang ? 'page' : undefined}
+            class:list={['rounded-full px-2.5 py-1.5', l === lang ? 'bg-olive-deep text-paper' : 'text-bark hover:bg-paper']}
+          >{l}</a>
+        ))}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="relative overflow-hidden">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-10 pb-14 md:grid-cols-[1.2fr_1fr] md:pt-16 md:pb-20">
+        <div>
+          <p class="mb-4 text-sm font-semibold tracking-[0.18em] text-olive uppercase">{t.hero.eyebrow}</p>
+          <h1 class="text-4xl leading-[1.05] font-semibold sm:text-5xl lg:text-6xl">{t.hero.title}</h1>
+          <p class="mt-6 max-w-xl text-lg text-bark">{t.hero.lead}</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={contactHref} class="btn btn-primary" {...ext(contactHref)}><Fragment set:html={WaIcon} />{t.hero.ctaPrimary}</a>
+            <a href="#woods" class="btn btn-ghost">{t.hero.ctaSecondary}</a>
+          </div>
+          <p class="mt-4 text-sm text-bark/70">{t.hero.note}</p>
+        </div>
+        <div class="relative mx-auto w-full max-w-sm md:max-w-none">
+          <div class="absolute -inset-3 -rotate-2 rounded-[2rem] bg-sap/50" aria-hidden="true"></div>
+          <Image
+            src={img('hero-olive-slab')}
+            alt={t.hero.imageAlt}
+            widths={[300, 443]}
+            sizes="(min-width: 768px) 443px, 90vw"
+            loading="eager"
+            fetchpriority="high"
+            class="relative aspect-[3/4] w-full rounded-3xl object-cover shadow-xl"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- PROOF STRIP -->
+    <section aria-label="Highlights" class="border-y border-bark/10 bg-paper">
+      <ul class="mx-auto grid max-w-6xl gap-6 px-5 py-8 sm:grid-cols-2 lg:grid-cols-4">
+        {t.proof.map((p) => (
+          <li>
+            <p class="font-display text-2xl font-semibold text-heart">{p.big}</p>
+            <p class="mt-1 text-sm text-bark">{p.small}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- WOOD TYPES -->
+    <section id="woods" class="py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="text-3xl font-semibold sm:text-4xl">{t.woods.title}</h2>
+        <p class="mt-3 max-w-2xl text-bark">{t.woods.lead}</p>
+        <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {woodKeys.map((k) => {
+            const w = t.woods.items[k];
+            const href = whatsappLink(t.whatsappWood(w.name)) ?? business.facebook;
+            return (
+              <li class="group flex flex-col overflow-hidden rounded-2xl border border-bark/10 bg-paper">
+                <Image src={img(k)} alt={w.name} widths={[400, 443]} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" class="aspect-[4/3] w-full object-cover" />
+                <div class="flex flex-1 flex-col p-5">
+                  <h3 class="text-xl font-semibold">{w.name}</h3>
+                  <p class="mt-2 flex-1 text-sm text-bark">{w.text}</p>
+                  <p class="mt-4 text-xs font-semibold tracking-wider text-olive uppercase">{t.woods.thickness}: <span class="font-normal tracking-normal text-ink normal-case">{woodThickness[k]}</span></p>
+                  <a href={href} {...ext(href)} class="mt-4 text-sm font-medium text-heart underline-offset-4 hover:underline">{t.woods.ask} →</a>
+                </div>
+              </li>
+            );
+          })}
+          <li class="flex flex-col justify-center rounded-2xl bg-olive-deep p-8 text-paper">
+            <h3 class="text-2xl font-semibold">{t.woods.otherTitle}</h3>
+            <p class="mt-3 text-paper/80">{t.woods.otherText}</p>
+            <a href={contactHref} {...ext(contactHref)} class="btn mt-6 self-start bg-paper text-olive-deep hover:bg-sap"><Fragment set:html={WaIcon} />{t.woods.ask}</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- STORY: OAK FROM THE SEA -->
+    <section id="story" class="bg-olive-deep py-20 text-paper">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-2">
+        <div>
+          <p class="text-sm font-semibold tracking-[0.18em] text-sap uppercase">{t.story.eyebrow}</p>
+          <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">{t.story.title}</h2>
+          {t.story.text.map((p) => <p class="mt-5 text-lg text-paper/85">{p}</p>)}
+        </div>
+        <div class="grid grid-cols-[3fr_2fr] items-end gap-4">
+          <Image src={img('sea-oak')} alt={t.story.alt1} widths={[300, 443]} sizes="(min-width: 768px) 320px, 60vw" class="aspect-[3/4] w-full rounded-2xl object-cover" />
+          <Image src={img('sea-oak-ashtray')} alt={t.story.alt2} widths={[300, 590]} sizes="(min-width: 768px) 220px, 40vw" class="aspect-square w-full rounded-2xl object-cover" />
+        </div>
+      </div>
+    </section>
+
+    <!-- MADE FROM OUR WOOD -->
+    <section id="work" class="py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="text-3xl font-semibold sm:text-4xl">{t.work.title}</h2>
+        <p class="mt-3 max-w-2xl text-bark">{t.work.lead}</p>
+        <ul class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-3">
+          {workKeys.map((k) => (
+            <li>
+              <figure>
+                <Image src={img(k)} alt={t.work.items[k]} widths={[300, 590]} sizes="(min-width: 1024px) 360px, 50vw" class="aspect-[4/3] w-full rounded-xl object-cover" />
+                <figcaption class="mt-2 text-sm text-bark">{t.work.items[k]}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- HOW TO ORDER -->
+    <section id="how" class="bg-paper py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="text-3xl font-semibold sm:text-4xl">{t.how.title}</h2>
+        <ol class="mt-10 grid gap-6 md:grid-cols-3">
+          {t.how.steps.map((s, i) => (
+            <li class="relative rounded-2xl bg-cream p-6 pt-14">
+              <span class="absolute top-5 left-6 grid size-8 place-items-center rounded-full bg-heart font-semibold text-paper">{i + 1}</span>
+              <h3 class="text-xl font-semibold">{s.title}</h3>
+              <p class="mt-2 text-bark">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+        <a href={contactHref} class="btn btn-primary mt-10" {...ext(contactHref)}><Fragment set:html={WaIcon} />{t.how.cta}</a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-20">
+      <div class="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-2">
+        <div>
+          <h2 class="text-3xl font-semibold sm:text-4xl">{t.contact.title}</h2>
+          <p class="mt-3 max-w-md text-lg text-bark">{t.contact.lead}</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={contactHref} class="btn btn-primary" {...ext(contactHref)}><Fragment set:html={WaIcon} />{t.contact.whatsapp}</a>
+            <a href={business.facebook} class="btn btn-ghost" target="_blank" rel="noopener">{t.contact.facebook}</a>
+          </div>
+          <Image src={img('olive-slabs-stack')} alt="" widths={[400, 590]} sizes="(min-width: 768px) 520px, 100vw" class="mt-10 aspect-[16/9] w-full rounded-2xl object-cover" />
+        </div>
+        <dl class="grid content-start gap-6 rounded-2xl bg-paper p-6">
+          {business.phone && (
+            <div><dt class="text-xs font-semibold tracking-wider text-olive uppercase">{t.contact.call}</dt>
+              <dd class="mt-1 text-lg"><a class="hover:text-heart" href={`tel:${business.phone.replace(/\s/g, '')}`}>{business.phone}</a></dd></div>
+          )}
+          {business.email && (
+            <div><dt class="text-xs font-semibold tracking-wider text-olive uppercase">{t.contact.email}</dt>
+              <dd class="mt-1"><a class="hover:text-heart" href={`mailto:${business.email}`}>{business.email}</a></dd></div>
+          )}
+          <div><dt class="text-xs font-semibold tracking-wider text-olive uppercase">{t.contact.location}</dt>
+            <dd class="mt-1 text-lg">
+              {business.name} — {business.owner}<br />
+              {business.address ?? `${business.city}, ${business.region}`}
+              {business.mapsUrl && <a class="mt-2 block text-sm text-heart underline" href={business.mapsUrl} target="_blank" rel="noopener">{t.contact.map}</a>}
+            </dd></div>
+          {business.instagram && (
+            <div><dt class="text-xs font-semibold tracking-wider text-olive uppercase">Instagram</dt>
+              <dd class="mt-1"><a class="hover:text-heart" href={`https://instagram.com/${business.instagram}`} target="_blank" rel="noopener">@{business.instagram}</a></dd></div>
+          )}
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-bark/10 py-8 text-sm text-bark/70">
+    <div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-5">
+      <p>© {year} {business.name} · {business.city}</p>
+      <p>{t.footer.rights}</p>
+    </div>
+  </footer>
+</Base>
