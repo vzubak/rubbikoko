@@ -22,17 +22,18 @@ export const woodThickness: Record<WoodKey, string> = {
   cedar: '6 · 7 · 8 · 10 cm',
   cypress: '5,5 cm',
 };
+export type TechKey = 'oak' | 'ash' | 'maple' | 'tavalon';
 export type WorkKey = 'fair-table' | 'resin-table' | 'restaurant-tables' | 'oak-stairs' | 'cutting-boards' | 'olive-wall-art';
 
 const hr = {
   meta: {
-    title: 'Maslinovo drvo i plemenito drvo — pilana Stolar Koko, Rovinj',
+    title: 'Maslinovo drvo i tehničko drvo — Drvo tehnika Stolar Koko, Rovinj',
     description:
-      'Piljene ploče maslinovog drva, korijena masline, crnog hrasta, oraha, murve i drugih plemenitih vrsta. Pilana u Rovinju — debljine 3 do 10 cm. Pošaljite upit na WhatsApp.',
+      'Ploče maslinovog i drugog plemenitog drva, stolarsko drvo — hrast, jasen, javor, tavalon — te izrada škala i gazišta. Rovinj, Istra. Pošaljite upit na WhatsApp.',
   },
-  nav: { woods: 'Drvo', story: 'Hrast iz mora', work: 'Od našeg drva', how: 'Kako naručiti', contact: 'Kontakt' },
+  nav: { woods: 'Drvo', technical: 'Tehničko drvo', stairs: 'Škale i gazišta', story: 'Hrast iz mora', work: 'Od našeg drva', how: 'Kako naručiti', contact: 'Kontakt' },
   hero: {
-    eyebrow: 'Pilana · Rovinj, Istra',
+    eyebrow: 'Drvo tehnika · Rovinj, Istra',
     title: 'Maslinovo drvo koje ima što za pokazati.',
     lead: 'Pilimo stare masline, njihovo korijenje i druge plemenite vrste — crni hrast, orah, murvu, bajam, pistaciju. Svaki tjedan nova serija ploča, u debljinama od 3 do 10 cm. Svaka je jedinstvena.',
     ctaPrimary: 'Pitajte što je dostupno',
@@ -67,6 +68,25 @@ const hr = {
       cypress: { name: 'Stari čempres', text: 'Dugačke ploče — do 5 m — s toplim, mirisnim drvom.' },
     } as Record<WoodKey, { name: string; text: string }>,
   },
+  technical: {
+    title: 'Tehničko drvo za stolare',
+    lead: 'Stolarsko drvo za namještaj, škale i radove po mjeri. Recite nam vrstu, debljinu i količinu — javljamo što imamo i po kojoj cijeni.',
+    items: {
+      oak: { name: 'Hrast', text: 'Tvrd i izdržljiv. Za škale, stolove i masivni namještaj.' },
+      ash: { name: 'Jasen', text: 'Svijetao, žilav i elastičan, s izraženom teksturom.' },
+      maple: { name: 'Javor', text: 'Vrlo svijetao i gust, mirne teksture. Za čiste, moderne komade.' },
+      tavalon: { name: 'Tavalon (fosne)', text: 'Debele piljene daske koje sami krojite prema svom projektu.' },
+    } as Record<TechKey, { name: string; text: string }>,
+  },
+  stairs: {
+    title: 'Izrada škala i gazišta',
+    text: 'Trebate nove škale ili samo drvena gazišta za postojeću konstrukciju? Izrađujemo ih od masivnog drva, s brušenjem, lakiranjem i montažom.',
+    note: 'Pošaljite fotografiju prostora, broj gazišta i okvirne mjere.',
+    cta: 'Pošaljite upit za škale',
+    whatsapp: 'Pozdrav! Zanima me izrada škala / gazišta. Šaljem fotografiju i mjere:',
+    altStairs: 'Hrastova gazišta na crnoj metalnoj konstrukciji',
+    altTreads: 'Hrastova gazišta prije brušenja i lakiranja',
+  },
   story: {
     eyebrow: 'Posebna priča',
     title: 'Hrast iz mora, star oko 3000 godina',
@@ -79,12 +99,12 @@ const hr = {
   },
   work: {
     title: 'Što majstori rade od našeg drva',
-    lead: 'Stolari i umjetnici iz Istre i cijele Hrvatske dolaze po naše ploče. Mi radimo i hrastove stepenice i gazišta.',
+    lead: 'Stolari i umjetnici iz Istre i cijele Hrvatske dolaze po naše ploče. Mi izrađujemo i škale i gazišta.',
     items: {
       'fair-table': 'Stol od maslinovog drva — priznanje Best Impression, Design District Croatia 2026',
       'resin-table': 'Stolić od našeg specijalnog hrasta',
       'restaurant-tables': 'Hrastovi stolovi za restoran — majstor iz Rovinja',
-      'oak-stairs': 'Hrastove stepenice — naša izrada',
+      'oak-stairs': 'Hrastove škale — naša izrada',
       'cutting-boards': 'Daske za posluživanje',
       'olive-wall-art': 'Slika s maslinovim drvom i mahovinom',
     } as Record<WorkKey, string>,
@@ -94,21 +114,21 @@ const hr = {
     steps: [
       { title: 'Javite se', text: 'Na WhatsApp ili Messenger: koje drvo, koja debljina i za što vam treba. Fotografija ili skica pomaže.' },
       { title: 'Pošaljemo fotografije', text: 'Pokažemo vam konkretne ploče koje imamo, s dimenzijama i cijenom.' },
-      { title: 'Preuzmite ili dostavimo', text: 'Preuzimanje na pilani u Rovinju. Šaljemo i dalje — redovito i u Njemačku.' },
+      { title: 'Preuzmite ili dostavimo', text: 'Preuzimanje kod nas u Rovinju. Šaljemo i dalje — redovito i u Njemačku.' },
     ],
     cta: 'Pošaljite upit na WhatsApp',
   },
   contact: {
     title: 'Dođite vidjeti drvo uživo',
-    lead: 'Najbrže je poslati poruku na WhatsApp. Ako ste u Istri — dođite na pilanu i odaberite svoju ploču.',
+    lead: 'Najbrže je poslati poruku na WhatsApp. Ako ste u Istri — dođite k nama i odaberite svoju ploču.',
     whatsapp: 'WhatsApp poruka',
     facebook: 'Nove serije na Facebooku',
     call: 'Telefon / WhatsApp',
     email: 'E-mail',
-    location: 'Pilana',
+    location: 'Drvo tehnika',
     map: 'Otvori u Google Kartama',
   },
-  whatsappMessage: 'Pozdrav! Zanima me drvo s vaše pilane. Tražim:',
+  whatsappMessage: 'Pozdrav! Zanima me drvo iz vaše ponude. Tražim:',
   whatsappWood: (wood: string) => `Pozdrav! Zanima me ${wood.toLowerCase()}. Koje debljine i dimenzije imate?`,
   footer: { rights: 'Sva prava pridržana.' },
   langLabel: 'Jezik',
@@ -118,13 +138,13 @@ type Dict = typeof hr;
 
 const en: Dict = {
   meta: {
-    title: 'Olive wood & fine hardwoods — Stolar Koko sawmill, Rovinj, Croatia',
+    title: 'Olive wood & joinery timber — Drvo tehnika Stolar Koko, Rovinj',
     description:
-      'Sawn slabs of olive wood, olive root, black oak, walnut, mulberry and other fine hardwoods. Sawmill in Rovinj, Istria — 3 to 10 cm thick. Ask on WhatsApp.',
+      'Slabs of olive wood and other fine hardwoods, joinery timber — oak, ash, maple, thick planks — plus custom stairs and treads. Rovinj, Istria. Ask on WhatsApp.',
   },
-  nav: { woods: 'Wood', story: 'Oak from the sea', work: 'Made from our wood', how: 'How to order', contact: 'Contact' },
+  nav: { woods: 'Wood', technical: 'Joinery timber', stairs: 'Stairs & treads', story: 'Oak from the sea', work: 'Made from our wood', how: 'How to order', contact: 'Contact' },
   hero: {
-    eyebrow: 'Sawmill · Rovinj, Istria',
+    eyebrow: 'Drvo tehnika · Rovinj, Istria',
     title: 'Olive wood with something to show.',
     lead: 'We saw old olive trees, their roots and other fine hardwoods — black oak, walnut, mulberry, almond, pistachio. A new batch of slabs every week, 3 to 10 cm thick. No two alike.',
     ctaPrimary: 'Ask what’s available',
@@ -159,6 +179,25 @@ const en: Dict = {
       cypress: { name: 'Old cypress', text: 'Long slabs — up to 5 m — of warm, fragrant wood.' },
     },
   },
+  technical: {
+    title: 'Joinery timber for woodworkers',
+    lead: 'Timber for furniture, stairs and custom work. Tell us the species, thickness and quantity — we’ll reply with what we have and the price.',
+    items: {
+      oak: { name: 'Oak', text: 'Hard and durable. For stairs, tables and solid furniture.' },
+      ash: { name: 'Ash', text: 'Light, tough and flexible, with a pronounced grain.' },
+      maple: { name: 'Maple', text: 'Very light and dense, with a calm grain. For clean, modern pieces.' },
+      tavalon: { name: 'Thick planks (tavalon)', text: 'Thick sawn boards you can cut to suit your own project.' },
+    },
+  },
+  stairs: {
+    title: 'Custom stairs and treads',
+    text: 'Need a new staircase, or just wooden treads for an existing frame? We make them from solid wood, including sanding, varnishing and installation.',
+    note: 'Send a photo of the space, the number of treads and rough measurements.',
+    cta: 'Ask about stairs',
+    whatsapp: 'Hello! I’m interested in custom stairs / treads. Here are a photo and measurements:',
+    altStairs: 'Oak treads on a black metal frame',
+    altTreads: 'Oak treads before sanding and varnishing',
+  },
   story: {
     eyebrow: 'A special story',
     title: 'Oak from the sea, about 3,000 years old',
@@ -171,7 +210,7 @@ const en: Dict = {
   },
   work: {
     title: 'What makers create from our wood',
-    lead: 'Woodworkers and artists from Istria and all over Croatia come for our slabs. We also build oak stairs and treads ourselves.',
+    lead: 'Woodworkers and artists from Istria and all over Croatia come for our slabs. We also make stairs and treads ourselves.',
     items: {
       'fair-table': 'Olive wood table — Best Impression award, Design District Croatia 2026',
       'resin-table': 'Side table from our special oak',
@@ -186,21 +225,21 @@ const en: Dict = {
     steps: [
       { title: 'Get in touch', text: 'Via WhatsApp or Messenger: which wood, what thickness and what it’s for. A photo or sketch helps.' },
       { title: 'We send photos', text: 'We show you the actual slabs we have, with sizes and price.' },
-      { title: 'Pick up or delivery', text: 'Pick up at the sawmill in Rovinj. We also ship further — regularly to Germany.' },
+      { title: 'Pick up or delivery', text: 'Pick up from us in Rovinj. We also ship further — regularly to Germany.' },
     ],
     cta: 'Ask on WhatsApp',
   },
   contact: {
     title: 'Come and see the wood in person',
-    lead: 'The fastest way is a WhatsApp message. If you’re in Istria, visit the sawmill and choose your own slab.',
+    lead: 'The fastest way is a WhatsApp message. If you’re in Istria, visit us and choose your own slab.',
     whatsapp: 'WhatsApp message',
     facebook: 'New batches on Facebook',
     call: 'Phone / WhatsApp',
     email: 'Email',
-    location: 'Sawmill',
+    location: 'Drvo tehnika',
     map: 'Open in Google Maps',
   },
-  whatsappMessage: 'Hello! I’m interested in wood from your sawmill. I’m looking for:',
+  whatsappMessage: 'Hello! I’m interested in your wood. I’m looking for:',
   whatsappWood: (wood: string) => `Hello! I’m interested in ${wood.toLowerCase()}. What thicknesses and sizes do you have?`,
   footer: { rights: 'All rights reserved.' },
   langLabel: 'Language',
@@ -208,13 +247,13 @@ const en: Dict = {
 
 const de: Dict = {
   meta: {
-    title: 'Olivenholz & Edelholz — Sägewerk Stolar Koko, Rovinj, Kroatien',
+    title: 'Olivenholz & Tischlerholz — Drvo tehnika Stolar Koko, Rovinj',
     description:
-      'Gesägte Bohlen aus Olivenholz, Olivenwurzel, Schwarzeiche, Nuss, Maulbeere und weiteren Edelhölzern. Sägewerk in Rovinj, Istrien — 3 bis 10 cm stark. Anfrage per WhatsApp.',
+      'Bohlen aus Olivenholz und weiteren Edelhölzern, Tischlerholz — Eiche, Esche, Ahorn, starke Bohlen — sowie Treppen und Stufen nach Maß. Rovinj, Istrien. Anfrage per WhatsApp.',
   },
-  nav: { woods: 'Holz', story: 'Eiche aus dem Meer', work: 'Aus unserem Holz', how: 'Bestellen', contact: 'Kontakt' },
+  nav: { woods: 'Holz', technical: 'Tischlerholz', stairs: 'Treppen & Stufen', story: 'Eiche aus dem Meer', work: 'Aus unserem Holz', how: 'Bestellen', contact: 'Kontakt' },
   hero: {
-    eyebrow: 'Sägewerk · Rovinj, Istrien',
+    eyebrow: 'Drvo tehnika · Rovinj, Istrien',
     title: 'Olivenholz, das etwas zu zeigen hat.',
     lead: 'Wir sägen alte Olivenbäume, ihre Wurzeln und weitere Edelhölzer — Schwarzeiche, Nuss, Maulbeere, Mandel, Pistazie. Jede Woche eine neue Serie, 3 bis 10 cm stark. Jedes Stück ein Unikat.',
     ctaPrimary: 'Fragen, was verfügbar ist',
@@ -249,6 +288,25 @@ const de: Dict = {
       cypress: { name: 'Alte Zypresse', text: 'Lange Bohlen — bis 5 m — aus warmem, duftendem Holz.' },
     },
   },
+  technical: {
+    title: 'Tischlerholz für Ihre Werkstatt',
+    lead: 'Holz für Möbel, Treppen und Maßarbeiten. Nennen Sie uns Holzart, Stärke und Menge — wir melden uns mit Bestand und Preis.',
+    items: {
+      oak: { name: 'Eiche', text: 'Hart und langlebig. Für Treppen, Tische und Massivholzmöbel.' },
+      ash: { name: 'Esche', text: 'Hell, zäh und elastisch, mit markanter Maserung.' },
+      maple: { name: 'Ahorn', text: 'Sehr hell und dicht, mit ruhiger Maserung. Für klare, moderne Stücke.' },
+      tavalon: { name: 'Bohlen (Tavalon)', text: 'Starke gesägte Bretter, die Sie für Ihr Projekt selbst zuschneiden.' },
+    },
+  },
+  stairs: {
+    title: 'Treppen und Stufen nach Maß',
+    text: 'Brauchen Sie eine neue Treppe oder nur Holzstufen für eine vorhandene Konstruktion? Wir fertigen sie aus Massivholz, inklusive Schleifen, Lackieren und Montage.',
+    note: 'Schicken Sie ein Foto des Raums, die Anzahl der Stufen und ungefähre Maße.',
+    cta: 'Treppe anfragen',
+    whatsapp: 'Hallo! Ich interessiere mich für Treppen / Stufen nach Maß. Hier sind Foto und Maße:',
+    altStairs: 'Eichenstufen auf schwarzer Metallkonstruktion',
+    altTreads: 'Eichenstufen vor dem Schleifen und Lackieren',
+  },
   story: {
     eyebrow: 'Eine besondere Geschichte',
     title: 'Eiche aus dem Meer, rund 3000 Jahre alt',
@@ -261,7 +319,7 @@ const de: Dict = {
   },
   work: {
     title: 'Was Meister aus unserem Holz machen',
-    lead: 'Tischler und Künstler aus Istrien und ganz Kroatien holen sich unsere Bohlen. Eichentreppen und Stufen bauen wir auch selbst.',
+    lead: 'Tischler und Künstler aus Istrien und ganz Kroatien holen sich unsere Bohlen. Treppen und Stufen fertigen wir auch selbst.',
     items: {
       'fair-table': 'Olivenholz-Tisch — Auszeichnung Best Impression, Design District Croatia 2026',
       'resin-table': 'Beistelltisch aus unserer Spezial-Eiche',
@@ -276,21 +334,21 @@ const de: Dict = {
     steps: [
       { title: 'Melden Sie sich', text: 'Per WhatsApp oder Messenger: welches Holz, welche Stärke und wofür. Ein Foto oder eine Skizze hilft.' },
       { title: 'Wir schicken Fotos', text: 'Wir zeigen Ihnen die konkreten Bohlen mit Maßen und Preis.' },
-      { title: 'Abholung oder Versand', text: 'Abholung im Sägewerk in Rovinj. Wir liefern auch weiter — regelmäßig nach Deutschland.' },
+      { title: 'Abholung oder Versand', text: 'Abholung bei uns in Rovinj. Wir liefern auch weiter — regelmäßig nach Deutschland.' },
     ],
     cta: 'Per WhatsApp anfragen',
   },
   contact: {
     title: 'Kommen Sie vorbei und sehen Sie das Holz',
-    lead: 'Am schnellsten geht es per WhatsApp. Wenn Sie in Istrien sind — besuchen Sie das Sägewerk und suchen Sie Ihre Bohle selbst aus.',
+    lead: 'Am schnellsten geht es per WhatsApp. Wenn Sie in Istrien sind — besuchen Sie uns und suchen Sie Ihre Bohle selbst aus.',
     whatsapp: 'WhatsApp-Nachricht',
     facebook: 'Neue Serien auf Facebook',
     call: 'Telefon / WhatsApp',
     email: 'E-Mail',
-    location: 'Sägewerk',
+    location: 'Drvo tehnika',
     map: 'In Google Maps öffnen',
   },
-  whatsappMessage: 'Hallo! Ich interessiere mich für Holz aus Ihrem Sägewerk. Ich suche:',
+  whatsappMessage: 'Hallo! Ich interessiere mich für Ihr Holz. Ich suche:',
   whatsappWood: (wood: string) => `Hallo! Ich interessiere mich für ${wood}. Welche Stärken und Maße haben Sie?`,
   footer: { rights: 'Alle Rechte vorbehalten.' },
   langLabel: 'Sprache',
