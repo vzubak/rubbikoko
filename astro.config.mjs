@@ -3,8 +3,8 @@ import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  // TODO: set the real domain before deploying (used for canonical + hreflang URLs)
-  site: 'https://olive-wood-rovinj.pages.dev',
+  // Used for canonical + hreflang URLs
+  site: 'https://stolarkoko.com',
   output: 'static',
   i18n: {
     defaultLocale: 'hr',
